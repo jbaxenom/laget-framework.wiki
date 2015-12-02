@@ -1,32 +1,45 @@
 ## Behavior Layer (Cucumber)
 
-Behavior-Driven Development aims to provide a common language to represent business features through different scenarios that contain several steps. Scenarios implement user stories from their own perspective, which is at the same time the functional acceptance criteria for that application. Cucumber is an implementation of BDD that uses gherkin notation (Given, When, Then, And) as the common language framework.
+Behavior-Driven Development aims to provide a common language to represent business features through different scenarios (or examples) that contain several steps to define the functionality of the application. Scenarios implement user stories from their own perspective, which is at the same time the functional acceptance criteria for that application. Cucumber (in our case [cucumber-jvm](https://github.com/cucumber/cucumber-jvm)) is an implementation of BDD that uses [Gherkin notation](https://github.com/cucumber/cucumber/wiki/Gherkin) (Given, When, Then, And) as the common language framework.
 
 In cucumber, statements implement parameter mapping, for instance:
 
     “^(.*) sends the \"(.*)\" REST call to (.*)$”
-becomes
+
+becomes:
 
     public void sendRESTCall(String sender, String call, String receiver) { }
 
 Which provides a simple way to script the tests to make them more dynamic, as steps are reusable between different scenarios and even feature files.
 
+For more information about how cucumber-jvm works I suggest to use the link above or go to the [Cucumber website](https://cucumber.io/).
+
 ## Domain Layer (AAO)
 
-Tests ALWAYS follow the same pattern. If you think about it, we always do the same:
+Tests ALWAYS follow the same pattern. Might seem crazy, but if you think about it we always do the same:
 
-    1. We have a System Under Test in a particular state
-    2. Someone does something on that SUT
-    3. We compare the result with the expectation
+    1. We put a System Under Test in a particular state
+    2. We do something with that S.U.T. in the same way an actual User would
+    3. We compare the result of that action with what we expect
 
-LAGET implements this idea by adapting Meza's brilliant AAO library to encapsulate REST calls, web page and mobile interactions into action objects which are executed by actor objects that pre-define whatever data the user would need to interact with the app(s). This allows for Framework users with little technical experience to create tests easily, as they can just use whatever actions are available for the actors that are implemented.
+LAGET implements this idea by adapting [Meza's brilliant AAO framework](https://github.com/meza/AAO) to encapsulate REST calls, web and mobile interactions into Action objects which are executed by Actor objects that pre-define whatever data the user would need to interact with the app(s). This allows for framework users with little technical experience to create tests easily, as they can just use whatever actions are available for the actors that are implemented.
 
 ### AAO + Cucumber
 
-AAO combines perfectly with Cucumber to provide a systematic, trivial approach to implement test steps:
-    1. In the Given steps we use test data to define the Actor
-    2. During the When steps, the Actor performs a set of Actions
-    3. Finally in the Then steps we assert the Outcomes of these actions against their expected behaviour
+AAO combines perfectly with Cucumber to provide a systematic and simple approach to implement test steps:
+
+    1. In the "Given" steps we use test data to define the Actor(s) that will interact with the S.U.T.
+    2. During the "When" steps, the Actor(s) performs a set of Actions
+    3. In the "Then" steps we assert the Outcomes of these actions against their expected behaviour
+
+To put all this together, AAO defines the *Context* of a test as a global object that contains:
+
++ The Environment where the test is running, 
++ The last Actor used
++ The last Action performed, and 
++ The "Subject" of the current step in the test (which can be anything: a text, a page... Whatever we need to save for other steps)
+
+This is represented as an EnvironmentAwareContext object created as an attribute of the cucumber's Step file class, allowing for global access to any step defined in that class. 
 
 ## Interactions Layer
 
