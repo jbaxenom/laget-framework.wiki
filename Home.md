@@ -1,4 +1,4 @@
-# L.A.G.E.T (Layered API and GUI End-to-end Testing) Framework
+## L.A.G.E.T (Layered API and GUI End-to-end Testing) Framework
 
 The "team approach" is one of the pillars of Agile Development, but us testers often do not take it into account when creating test frameworks (as I have discussed in some blog posts here and there. For instance, most test frameworks are aimed to be used only by testers and thus do not provide an easy way for non-technical team members to create test cases, which means they'll have a hard time being able to help.
 
