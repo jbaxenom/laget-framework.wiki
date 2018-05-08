@@ -16,10 +16,10 @@ For more information about how cucumber-jvm works I suggest to use the link abov
 
 ## Domain Layer (AAO)
 
-Tests ALWAYS follow the same pattern. Might seem crazy, but if you think about it we always do the same:
+Tests ALWAYS follow the same pattern:
 
     1. We put a System Under Test in a particular state
-    2. We do something with that S.U.T. in the same way an actual User would
+    2. We interact with the S.U.T. in the same way a real User would
     3. We compare the result of that action with what we expect
 
 LAGET implements this idea by adapting [Meza's brilliant AAO framework](https://github.com/meza/AAO) to encapsulate REST calls, web and mobile interactions into Action objects which are executed by Actor objects that pre-define whatever data the user would need to interact with the app(s). This allows for framework users with little technical experience to create tests easily, as they can just use whatever actions are available for the actors that are implemented.
