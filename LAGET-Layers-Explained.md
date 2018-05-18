@@ -1,6 +1,13 @@
-## Behavior Layer (Cucumber)
+To allow for different team roles to collaborate in the creation of tests, LAGET defines 3 usage modes or "layers": 
++ **Behaviour Layer**, using Cucumber to create test scenarios based on scripted keywords 
++ **Domain Layer**, using Actors with predefined Actions that establish how the application is being used, and
++ **Interaction Layer**, implementing these Actors and Actions using the libraries that are capable of interacting with the UI (WebDriver, Appium) and API (httpclient), or bypassing the other layers altogether create tests using Page Object models
 
-Behavior-Driven Development aims to provide a common language to represent business features through different scenarios (or examples) that contain several steps to define the functionality of the application. Scenarios implement user stories from their own perspective, which is at the same time the functional acceptance criteria for that application. Cucumber (in our case [cucumber-jvm](https://github.com/cucumber/cucumber-jvm)) is an implementation of BDD that uses [Gherkin notation](https://github.com/cucumber/cucumber/wiki/Gherkin) (Given, When, Then, And) as the common language framework.
+Thanks to this adaptive approach, LAGET has successfully been used to teach non-technical testers how to use Cucumber, Selenium, Appium, Cloud Testing, Continuous Integration and several other tools and methodologies related to Agile Testing. 
+
+## Behaviour Layer (Cucumber)
+
+The Behavior-Driven Development model aims to provide a common language to represent business features through different scenarios (or examples) that contain several steps to define the functionality of the application. Scenarios implement user stories from their own perspective, which is at the same time the functional acceptance criteria for that application. Cucumber (in our case [cucumber-jvm](https://github.com/cucumber/cucumber-jvm)) is an implementation of BDD that uses [Gherkin notation](https://github.com/cucumber/cucumber/wiki/Gherkin) (Given, When, Then, And) as the common language framework.
 
 In cucumber, statements implement parameter mapping, for instance:
 
@@ -41,9 +48,9 @@ To put all this together, AAO defines the *Context* of a test as a global object
 
 This is represented as an EnvironmentAwareContext object created as an attribute of the cucumber's Step file class, allowing for global access to any step defined in that class. 
 
-## Interactions Layer
+## Interaction Layer
 
-None of the above would be useful if we could not interact with our SUTs (System Under Test), and this framework provides tons of tester candy in this area! LAGET was designed to test websites in both desktop and mobile devices, mobile apps and REST-full webservices, and for that it integrates its behaviour and domain layers with the our big favorites Selenium WebDriver, Selenium Grid and Appium, as well as providing a custom solution for Integration tests. 
+In order for any of the above to work we need to be able to interact with our SUTs (System Under Test). LAGET was designed to test websites in both desktop and mobile devices, mobile apps and REST-full web-services, and for that it uses Selenium WebDriver, Selenium Grid, Appium and a custom solution for Integration tests. 
 
 ### Selenium WebDriver
 
@@ -55,7 +62,7 @@ LAGET provides abstract structures that contain the most common helpers you alwa
 
 The guys at SauceLabs wanted to make Mobile testing easier, and they thought "why making something from scratch if what we have is already well known and loved?". So they took the Selenium concept and created Appium, which makes interactions with Android and IOS native, hybrid or web apps completely transparent by using their own AndroidDriver and IOSDriver implementations. As it is based in WebDriver it can be seamlessly integrated in web GUI frameworks, which is exactly what LAGET does :)
 
-LAGET provides dedicated Actors and Actions ready to interact with mobile devices in its domain layer, which makes creating tests for them even easier.
+LAGET provides dedicated Actors and Actions ready to interact with mobile devices in its domain layer, which makes creating tests for them even easier. It also allows to easily configure your Appium setup using `environment.properties`.
 
 ### Page Objects
 
@@ -68,4 +75,4 @@ In addition, by using the Page Object pattern you can:
 
 ### Integration Testing (REST and SQL tools)
 
-Explanation coming soon!
+UI end-to-end tests are important, but they are at the top of the test pyramid for a reason. Testing only at this level of the pyramid would be a quality suicide. API tests are crucial to make sure our components can integrate with others properly, they are easy to implement and run very fast. For this reason, LAGET provides several tools to handle test data using json and sql entities, as well as Actors and Actions specific to API testing. 
